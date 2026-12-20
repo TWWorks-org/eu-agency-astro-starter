@@ -1,0 +1,146 @@
+---
+import { COPY, withBase, type Locale } from '../i18n/content';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = COPY[lang].contact;
+const privacyHref = lang === 'de' ? withBase('de/datenschutz/') : withBase('privacy/');
+const endpoint = import.meta.env.PUBLIC_FORMHAVEN_ENDPOINT || 'https://formhaven.net/f/YOUR_FORM_ID';
+const isDemo = endpoint.includes('YOUR_FORM_ID');
+---
+
+<form
+  id="fh-contact-form"
+  action={endpoint}
+  method="POST"
+  data-demo={isDemo ? 'true' : 'false'}
+  data-sending={t.sendingLabel}
+  data-submit={t.submitLabel}
+  data-success={t.successMessage}
+  data-demo-note={t.demoNote}
+  class="space-y-5 rounded-xl border border-line bg-white p-6 sm:p-8"
+>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="fh-name" class="block text-sm font-medium text-ink mb-1.5">{t.nameLabel}</label>
+      <input
+        id="fh-name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        class="w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+      />
+    </div>
+    <div>
+      <label for="fh-email" class="block text-sm font-medium text-ink mb-1.5">{t.emailLabel}</label>
+      <input
+        id="fh-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="fh-company" class="block text-sm font-medium text-ink mb-1.5">{t.companyLabel}</label>
+    <input
+      id="fh-company"
+      name="company"
+      type="text"
+      autocomplete="organization"
+      class="w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+    />
+  </div>
+
+  <div>
+    <label for="fh-message" class="block text-sm font-medium text-ink mb-1.5">{t.messageLabel}</label>
+    <textarea
+      id="fh-message"
+      name="message"
+      rows="5"
+      required
+      class="w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+    ></textarea>
+  </div>
+
+  <!-- Honeypot spam trap: bots fill it in, humans never see it -->
+  <input
+    type="text"
+    name="_gotcha"
+    style="display:none"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+
+  <p class="text-xs text-muted leading-relaxed">
+    {t.privacyNoticePrefix}
+    <a href={privacyHref} class="text-ink underline underline-offset-2">{t.privacyLinkText}</a>.
+  </p>
+
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+    <button
+      type="submit"
+      data-submit-btn
+      class="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors cursor-pointer"
+    >
+      {t.submitLabel}
+    </button>
+    <span class="text-xs text-muted">{t.responsePromise}</span>
+  </div>
+
+  <p data-status role="status" aria-live="polite" class="text-sm font-medium hidden"></p>
+</form>
+
+<script>
+  const form = document.getElementById('fh-contact-form') as HTMLFormElement | null;
+  if (form) {
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const status = form.querySelector<HTMLParagraphElement>('[data-status]');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!btn || !status) return;
+
+      if (form.dataset.demo === 'true') {
+        status.textContent = form.dataset.demoNote || '';
+        status.className = 'text-sm font-medium text-accent block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = form.dataset.sending || 'Sending...';
+      status.className = 'text-sm font-medium hidden';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const data = await response.json();
+        if (response.ok && data.ok) {
+          status.textContent = form.dataset.success || 'Message received.';
+          status.className = 'text-sm font-medium text-accent block';
+          form.reset();
+        } else {
+          status.textContent = data.message || 'Could not send message. Please try again.';
+          status.className = 'text-sm font-medium text-red-700 block';
+        }
+      } catch {
+        status.textContent = 'Network error. Please try again.';
+        status.className = 'text-sm font-medium text-red-700 block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = form.dataset.submit || 'Send';
+      }
+    });
+  }
+</script>

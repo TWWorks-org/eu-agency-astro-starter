@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { COPY } from '../i18n/content';
+
+const t = COPY.en.contact;
+---
+
+<BaseLayout
+  lang="en"
+  title="Contact - Nordwerk"
+  description="Send a project inquiry through our 100% EU-hosted FormHaven contact form."
+  includeBotCheck
+>
+  <section class="px-6 sm:px-8 xl:px-12 py-16 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Contact</p>
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{t.heading}</h1>
+        <p class="text-muted leading-relaxed">{t.intro}</p>
+        <div class="rounded-lg border border-line bg-surface p-4 text-xs text-muted space-y-1.5 font-mono">
+          <p class="text-ink font-semibold">Starter setup (1 command):</p>
+          <p>npx formhaven init --write</p>
+          <p>PUBLIC_FORMHAVEN_ENDPOINT=https://formhaven.net/f/...</p>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <ContactForm lang="en" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

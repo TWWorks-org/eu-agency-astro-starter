@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COPY, withBase } from '../i18n/content';
+
+const t = COPY.en;
+---
+
+<BaseLayout
+  lang="en"
+  title="Selected Work - Nordwerk"
+  description="Case studies of fast, zero-cookie static Astro sites shipped for European B2B companies."
+>
+  <section class="px-6 sm:px-8 xl:px-12 py-16 sm:py-20">
+    <div class="max-w-3xl mb-12">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent mb-3">Case Studies</p>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink">{t.work.heading}</h1>
+      <p class="mt-4 text-lg text-muted">{t.work.intro}</p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {t.work.projects.map((project) => (
+        <article class="rounded-xl border border-line bg-white p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-muted">
+              <span>{project.sector}</span>
+              <span>{project.year}</span>
+            </div>
+            <h2 class="mt-3 text-xl font-semibold text-ink">{project.client}</h2>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">{project.summary}</p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-line font-mono text-xs text-accent">{project.metric}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-14 rounded-xl border border-line bg-surface p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-xl font-semibold text-ink">Planning a WordPress migration or new B2B launch?</h2>
+        <p class="mt-1 text-sm text-muted">Send a short brief and get a fixed-scope estimate within one business day.</p>
+      </div>
+      <a
+        href={withBase('contact/')}
+        class="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors shrink-0"
+      >
+        Start a project
+      </a>
+    </div>
+  </section>
+</BaseLayout>

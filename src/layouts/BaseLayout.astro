@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { COPY, withBase, type Locale } from '../i18n/content';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Locale;
+  includeBotCheck?: boolean;
+}
+
+const { title, description, lang = 'en', includeBotCheck = false } = Astro.props;
+const t = COPY[lang];
+const homeHref = lang === 'de' ? withBase('de/') : withBase('');
+const contactHref = lang === 'de' ? withBase('de/contact/') : withBase('contact/');
+const privacyHref = lang === 'de' ? withBase('de/datenschutz/') : withBase('privacy/');
+const workHref = withBase('work/');
+const switchHref = withBase(t.nav.switchPath);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    {includeBotCheck && (
+      <script src="https://formhaven.net/bot-check.js" defer></script>
+    )}
+  </head>
+  <body class="bg-paper text-ink selection:bg-accent selection:text-white">
+    <header class="border-b border-line bg-paper/95 sticky top-0 z-20 backdrop-blur-xs">
+      <div class="px-6 sm:px-8 xl:px-12 py-4 flex items-center justify-between gap-6">
+        <a href={homeHref} class="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded bg-accent text-xs font-mono text-white">NW</span>
+          <span>{t.studioName}</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-7 text-sm text-muted">
+          <a href={workHref} class="hover:text-ink transition-colors">{t.nav.work}</a>
+          <a href={`${homeHref}#services`} class="hidden sm:inline hover:text-ink transition-colors">{t.nav.services}</a>
+          <a href={privacyHref} class="hidden md:inline hover:text-ink transition-colors">{t.nav.privacy}</a>
+          <a href={switchHref} class="font-mono text-xs px-2 py-1 rounded border border-line hover:border-ink hover:text-ink transition-colors">
+            {t.nav.switchLabel}
+          </a>
+          <a
+            href={contactHref}
+            class="inline-flex items-center rounded bg-accent px-3.5 py-1.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+          >
+            {t.nav.contact}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-line bg-surface">
+      <div class="px-6 sm:px-8 xl:px-12 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-muted">
+        <div class="space-y-1">
+          <p class="font-medium text-ink">{t.studioName} · {t.tagline}</p>
+          <p>{t.footer.note}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href={privacyHref} class="hover:text-ink underline underline-offset-4">{t.footer.privacy}</a>
+          <a href={contactHref} class="hover:text-ink underline underline-offset-4">{t.nav.contact}</a>
+          <a
+            href="https://formhaven.net"
+            rel="noopener"
+            class="hover:text-ink underline underline-offset-4"
+          >
+            {t.footer.builtWith}
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

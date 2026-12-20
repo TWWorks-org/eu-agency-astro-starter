@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="en"
+  title="Privacy & GDPR - Nordwerk"
+  description="Zero-cookie privacy policy template with an EU FormHaven contact form processor disclosure."
+>
+  <section class="px-6 sm:px-8 xl:px-12 py-16 sm:py-20">
+    <article class="max-w-3xl space-y-6 text-sm text-muted leading-relaxed">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">Privacy &amp; GDPR</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Privacy Policy</h1>
+      <p>
+        This website sets no cookies, loads no external web fonts, and runs no third-party analytics or advertising trackers.
+      </p>
+
+      <h2 class="text-lg font-semibold text-ink pt-2">Contact form submissions</h2>
+      <p>
+        When you submit the contact form, your message is processed solely to answer your inquiry (GDPR Art. 6(1)(b) / Art. 6(1)(f)).
+        Form submissions are processed on our behalf by
+        <a href="https://formhaven.net/legal/subprocessors" rel="noopener" class="text-ink underline underline-offset-2">FormHaven</a>
+        (TW Works, Netherlands), with storage on Hetzner servers in Falkenstein, Germany, EU-only routing via Bunny.net (Slovenia), and transactional email delivery via Scaleway (Paris, France).
+        No US processor sits in the submission chain.
+      </p>
+      <p class="rounded-lg border border-line bg-surface p-4 font-mono text-xs text-ink">
+        Tip: Replace this section with the exact dated paragraph generated from your form's live retention settings via
+        <code>npx formhaven privacy &lt;id&gt; --key &lt;setup_key&gt; --lang en</code>
+        or at <a href="https://formhaven.net/tools/privacy-text-generator" class="underline">formhaven.net/tools/privacy-text-generator</a>.
+      </p>
+    </article>
+  </section>
+</BaseLayout>

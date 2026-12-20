@@ -1,0 +1,30 @@
+{
+  "name": "eu-agency-astro-starter",
+  "version": "1.0.0",
+  "description": "Zero-cookie, bilingual (EN/DE) EU web agency & studio Astro 5 + Tailwind 4 starter pre-wired with FormHaven EU contact forms and GDPR/DSGVO privacy pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "license": "MIT",
+  "author": "TW Works <hello@formhaven.net>",
+  "keywords": [
+    "astro",
+    "astro-theme",
+    "agency",
+    "portfolio",
+    "gdpr",
+    "dsgvo",
+    "eu",
+    "privacy-first",
+    "tailwind",
+    "formhaven"
+  ]
+}

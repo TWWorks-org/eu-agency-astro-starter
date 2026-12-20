@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="de"
+  title="Datenschutz - Nordwerk"
+  description="Cookie-freie Datenschutzerklaerung mit EU-Auftragsverarbeiter-Hinweis fuer FormHaven."
+>
+  <section class="px-6 sm:px-8 xl:px-12 py-16 sm:py-20">
+    <article class="max-w-3xl space-y-6 text-sm text-muted leading-relaxed">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">Datenschutz (DSGVO)</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Datenschutzerklaerung</h1>
+      <p>
+        Diese Website setzt keine Cookies, laedt keine externen Webfonts (kein Google Fonts CDN) und verwendet keine Tracking- oder Werbeskripte.
+      </p>
+
+      <h2 class="text-lg font-semibold text-ink pt-2">Kontaktformular</h2>
+      <p>
+        Wenn Sie uns ueber das Kontaktformular schreiben, werden Ihre Angaben ausschliesslich zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).
+        Fuer den technischen Empfang nutzen wir
+        <a href="https://formhaven.net/legal/subprocessors" rel="noopener" class="text-ink underline underline-offset-2">FormHaven</a>
+        (TW Works, Niederlande) mit Speicherung auf Servern von Hetzner in Falkenstein (Deutschland), EU-Routing ueber Bunny.net (Slowenien) und E-Mail-Versand ueber Scaleway (Paris, Frankreich).
+        Es ist kein US-Unternehmen in der Uebermittlungskette beteiligt.
+      </p>
+      <p class="rounded-lg border border-line bg-surface p-4 font-mono text-xs text-ink">
+        Hinweis: Den exakten Absatz passend zu Ihrer Speicherdauer erzeugen Sie mit
+        <code>npx formhaven privacy &lt;id&gt; --key &lt;setup_key&gt; --lang de</code>
+        oder unter <a href="https://formhaven.net/tools/privacy-text-generator" class="underline">formhaven.net/tools/privacy-text-generator</a>.
+      </p>
+    </article>
+  </section>
+</BaseLayout>
